@@ -1,0 +1,281 @@
+<!doctype html><html data-theme="dark"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Distillery Trip Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Libre+Franklin:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a barrel-head masthead, then four day "barrels" stacked as a route; stops run down a char-line timeline. */
+:root {
+  --bg: #EDEEE9;        /* limestone */
+  --panel: #F8F8F5;
+  --ink: #2B1D14;       /* charred oak */
+  --muted: #6B5D52;
+  --line: #D3CFC6;
+  --amber: #A9561A;     /* bourbon amber */
+  --amber-soft: #F1E1D0;
+  --copper: #7A3E1D;
+  --display: "Zilla Slab", Rockwell, "Courier New", serif;
+  --body: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17120E; --panel: #211A15; --ink: #EFE6DC; --muted: #B4A598;
+    --line: #3A2F27; --amber: #E39A55; --amber-soft: #3A2718; --copper: #F0B57E;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17120E; --panel: #211A15; --ink: #EFE6DC; --muted: #B4A598;
+  --line: #3A2F27; --amber: #E39A55; --amber-soft: #3A2718; --copper: #F0B57E;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 48px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+header { display: grid; gap: 18px; padding-bottom: 32px; border-bottom: 3px double var(--line); }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.4rem, 7vw, 4.2rem); line-height: 1.02; margin: 0; text-wrap: balance; }
+.lede { margin: 0; max-width: 60ch; color: var(--muted); font-size: 1.05rem; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 6px 0 0; padding: 0; list-style: none; }
+.facts li { display: grid; gap: 2px; }
+.facts b { font-family: var(--display); font-size: 1.7rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.facts span { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.days { display: grid; gap: 40px; margin-top: 40px; }
+.day { display: grid; grid-template-columns: 132px 1fr; gap: 28px; }
+.stamp { align-self: start; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px);
+  width: 120px; aspect-ratio: 1; max-width: 100%; border-radius: 50%; border: 2px solid var(--copper);
+  outline: 1px solid var(--copper); outline-offset: 4px;
+  display: grid; place-content: center; text-align: center; gap: 2px; color: var(--copper); }
+.stamp .dow { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+.stamp .num { font-family: var(--display); font-weight: 700; font-size: 2.6rem; line-height: 1; }
+.stamp .mon { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+
+.day-body { min-width: 0; display: grid; gap: 14px; }
+.day-head h2 { font-family: var(--display); font-weight: 700; font-size: 1.6rem; margin: 0; text-wrap: balance; }
+.day-head p { margin: 2px 0 0; color: var(--muted); }
+
+.stops { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; position: relative; }
+.stop { display: grid; grid-template-columns: 76px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+.stop:first-child { border-top: 0; }
+.time { font-family: var(--mono); font-size: 13px; color: var(--amber); padding-top: 3px; font-variant-numeric: tabular-nums; }
+.stop-main { min-width: 0; display: grid; gap: 4px; }
+.stop h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 1.25rem; line-height: 1.2; }
+.stop h3 a { color: inherit; text-decoration: none; background-image: linear-gradient(var(--amber), var(--amber)); background-size: 0 2px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .2s; }
+.stop h3 a:hover, .stop h3 a:focus-visible { background-size: 100% 2px; outline: none; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; color: var(--muted); }
+.hours { font-family: var(--mono); font-size: 12px; background: var(--amber-soft); color: var(--copper); padding: 2px 8px; border-radius: 3px; }
+.note { margin: 2px 0 0; font-size: 14.5px; }
+.drive { grid-column: 2; font-size: 13px; color: var(--muted); font-style: italic; padding: 0 0 2px; }
+
+.panel { margin-top: 56px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 24px; display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.panel h2 { font-family: var(--display); font-size: 1.2rem; margin: 0 0 8px; }
+.panel ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: 14.5px; }
+.panel li::marker { color: var(--amber); }
+.stop.meal { background: var(--amber-soft); border-radius: 6px; padding: 16px 14px; margin: 6px 0; border-top: 0; }
+.stop.meal + .stop { border-top: 0; }
+.meal-head { font-family: var(--display); font-weight: 700; font-size: clamp(1.6rem, 4.5vw, 2.1rem); line-height: 1; color: var(--amber); text-transform: uppercase; letter-spacing: .06em; display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.meal-head::after { content: ""; flex: 1; height: 2px; background: var(--amber); opacity: .5; }
+footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
+
+@media (max-width: 640px) {
+  .day { grid-template-columns: 1fr; gap: 16px; }
+  .stamp { position: static; width: auto; aspect-ratio: auto; border-radius: 4px; outline: none;
+    display: flex; gap: 10px; align-items: baseline; justify-content: flex-start; padding: 8px 14px; justify-self: start; }
+  .stamp .num { font-size: 1.6rem; }
+  .stop { grid-template-columns: 64px 1fr; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (min-width: 720px) { .trip-map { margin-top: 32px; display: grid; gap: 10px; }
+.trip-map h2 { font-family: var(--display); font-size: 1.2rem; margin: 0; }
+.trip-map .frame { position: relative; width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--panel); }
+.trip-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.trip-map .map-btn { justify-self: start; display: inline-block; background: var(--amber); color: var(--bg); font-weight: 600; font-size: 15px; text-decoration: none; padding: 10px 18px; border-radius: 6px; }
+.trip-map .map-hint { margin: 0; font-size: 13px; color: var(--muted); }
+@media (min-width: 720px) { .trip-map .frame { aspect-ratio: 16 / 9; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Kentucky Bourbon Country · Spring 2027</div>
+    <h1>Louisville &amp; Lexington Distillery Trip</h1>
+    <p class="lede">Bardstown on the way up Thursday, two nights in Louisville, then Saturday in Lexington&rsquo;s Distillery District and one night there before heading home.</p>
+    <ul class="facts">
+      <li><b>Apr 1–4</b><span>Thu – Sun</span></li>
+      <li><b>12</b><span>Distilleries</span></li>
+      <li><b>1</b><span>State, Kentucky</span></li>
+    </ul>
+  </header>
+
+  <section class="trip-map" aria-label="Trip map">
+    <h2>Trip map</h2>
+    <div class="frame"><iframe src="https://www.google.com/maps/d/embed?mid=13vnenXRYnBLWrpy8gZaW1lkr95kX7GU&amp;ll=38.03265781365105%2C-85.00571950000003&amp;z=10" loading="lazy" title="Louisville Distillery Trip map" allowfullscreen></iframe></div>
+    <a class="map-btn" href="https://www.google.com/maps/d/viewer?mid=13vnenXRYnBLWrpy8gZaW1lkr95kX7GU" target="_blank" rel="noopener">View the trip map in Google Maps</a>
+    <p class="map-hint">Map not showing? Tap the button above, or open this page in Chrome or Safari.</p>
+  </section>
+
+  <section class="days">
+
+    <article class="day">
+      <div class="stamp" aria-hidden="true"><span class="dow">Thursday</span><span class="num">1</span><span class="mon">April</span></div>
+      <div class="day-body">
+        <div class="day-head"><h2>Cumming to Bardstown to Louisville</h2><p>Drive up I-65 to Bardstown, an early dinner at The Rickhouse and a drink at the Old Talbott Tavern, then on to Louisville to check in for two nights.</p></div>
+        <ol class="stops">
+          <li class="stop"><span class="time">6:30 AM</span><div class="stop-main">
+            <h3><a href="https://www.google.com/maps/dir/?api=1&origin=Cumming+GA&destination=Bardstown+KY" target="_blank" rel="noopener">Leave Cumming</a></h3>
+            <div class="meta"><span>I-75 / I-65 north to Bardstown</span><span class="hours">~6 hrs</span></div>
+            <p class="note">Leave at 6:30 to reach Bardstown around 12:30.</p></div></li>
+          <li class="stop meal"><span class="time">12:30 PM</span><div class="stop-main">
+            <div class="meal-head">Lunch</div><h3><a href="https://www.google.com/maps/search/?api=1&query=Bardstown+Bourbon+Company+1500+Parkway+Dr+Bardstown+KY" target="_blank" rel="noopener">Bardstown Bourbon Company</a></h3>
+            <div class="meta"><span>1500 Parkway Dr, Bardstown, KY</span><span class="hours">Check website</span></div>
+            <p class="note">Have lunch at the distillery restaurant, The Kitchen &amp; Bar, then a tasting flight.</p></div></li>
+          <li class="stop"><span class="time">2:30 PM</span><div class="stop-main">
+            <h3><a href="https://www.google.com/maps/search/?api=1&query=Lux+Row+Distillers+1+Lux+Row+Bardstown+KY" target="_blank" rel="noopener">Lux Row Distillers</a></h3>
+            <div class="meta"><span>1 Lux Row, Bardstown, KY</span><span class="hours">Bar 10:30–4:00</span></div>
+            <p class="note">Home of Rebel and Ezra Brooks. The gift shop bar pours neat and cocktails until 4, no tour needed.</p></div></li>
+          <li class="stop meal"><span class="time">4:00 PM</span><div class="stop-main">
+            <div class="meal-head">Dinner</div><h3><a href="https://www.google.com/maps/search/?api=1&query=The+Rickhouse+112+Xavier+Dr+Bardstown+KY" target="_blank" rel="noopener">The Rickhouse</a></h3>
+            <div class="meta"><span>112 Xavier Dr (Spalding Hall), Bardstown, KY</span><span class="hours">Thu 4:00–9:00</span></div>
+            <p class="note">Steakhouse in historic Spalding Hall with a big bourbon list. Early dinner. A short walk to the Old Talbott Tavern afterward. (502) 348-2832.</p></div></li>
+          <li class="stop"><span class="time">5:30 PM</span><div class="stop-main">
+            <h3><a href="https://www.google.com/maps/search/?api=1&query=Old+Talbott+Tavern+107+W+Stephen+Foster+Ave+Bardstown+KY" target="_blank" rel="noopener">The Old Talbott Tavern</a> <span style="font-size:.8em;color:var(--muted)">&middot; Happy hour 4&ndash;6</span></h3>
+            <div class="meta"><span>107 W Stephen Foster Ave, Bardstown, KY</span><span class="hours">Happy hour 4:00–6:00</span></div>
+            <p class="note">Billed as the world's oldest bourbon bar, from the late 1700s. A nightcap after dinner, catching the end of happy hour, which runs until 6.</p></div></li>
+          <li class="stop"><span class="time">6:30 PM</span><div class="stop-main">
+            <h3><a href="https://www.google.com/maps/dir/?api=1&origin=Bardstown+KY&destination=Louisville+KY" target="_blank" rel="noopener">Drive to Louisville and check in</a> <span style="font-size:.8em;color:var(--muted)">&middot; 2 nights</span></h3>
+            <div class="meta"><span>Bardstown to Louisville via the Bluegrass Pkwy / I-65</span><span class="hours">~1 hr</span></div>
+            <p class="note">Louisville hotel to be booked for Thursday and Friday nights. Downtown or NuLu keeps Friday&rsquo;s stops close.</p></div></li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="stamp" aria-hidden="true"><span class="dow">Friday</span><span class="num">2</span><span class="mon">April</span></div>
+      <div class="day-body">
+        <div class="day-head"><h2>Louisville</h2><p>A morning in NuLu around the noon Wild Hats appointment, Whiskey Row on foot in the afternoon, and dinner on Main.</p></div>
+        <ol class="stops">
+          <li class="stop"><span class="time">10:00 AM</span><div class="stop-main">
+            <h3><a href="https://www.google.com/maps/search/?api=1&query=Rabbit+Hole+Distillery+711+E+Jefferson+St+Louisville+KY" target="_blank" rel="noopener">Rabbit Hole Distillery</a></h3>
+            <div class="meta"><span>711 E Jefferson St, Louisville (NuLu)</span><span class="hours">10:00–6:00</span></div>
+            <p class="note">Two blocks from Wild Hats. Tastings here served at the Overlook bar. Closed Sundays.</p></div></li>
+          <li class="stop"><span class="time">11:00 AM</span><div class="stop-main">
+            <h3><a href="https://www.google.com/maps/search/?api=1&query=Louisville+Rickhouse+Whiskey+Co+717+E+Market+St" target="_blank" rel="noopener">Louisville Rickhouse Whiskey Co.</a></h3>
+            <div class="meta"><span>717 E Market St, Louisville (NuLu)</span><span class="hours">10:00–9:00</span></div>
+            <p class="note">On the same block as Wild Hats.</p></div></li>
+          <li class="stop meal"><span class="time">11:45 AM</span><div class="stop-main">
+            <div class="meal-head">Lunch</div><h3><a href="https://www.google.com/maps/search/?api=1&query=Butchertown+Grocery+Bakery+743+E+Main+St+Louisville+KY" target="_blank" rel="noopener">Butchertown Grocery Bakery</a></h3>
+            <div class="meta"><span>743 E Main St, Louisville (NuLu)</span><span class="hours">7:00–2:00</span></div>
+            <p class="note">Quick stop to pick up lunch on the way to Wild Hats, about two blocks away. Closes at 2.</p></div></li>
+          <li class="stop"><span class="time">12:00 PM</span><div class="stop-main">
+            <h3><a href="https://www.google.com/maps/search/?api=1&query=Wild+Hats+822+E+Market+St+Louisville+KY" target="_blank" rel="noopener">Wild Hats</a></h3>
+            <div class="meta"><span>822 E Market St, Louisville (NuLu)</span><span class="hours">Appointment 12:00</span></div>
+            <p class="note">Bespoke fur felt hat maker in NuLu. Appointment booked for noon. About 5 minutes from Whiskey Row.</p></div></li>
+          <li class="stop"><span class="time">3:00 PM</span><div class="stop-main">
+            <h3><a href="https://www.google.com/maps/search/?api=1&query=Pursuit+Spirits+on+Whiskey+Row+722+W+Main+St+Louisville" target="_blank" rel="noopener">Pursuit Spirits on Whiskey Row</a></h3>
+            <div class="meta"><span>722 W Main St, Louisville</span><span class="hours">9:30–6:00</span></div>
+            <p class="note">Bottle-your-own is popular here.</p></div></li>
+          <li class="stop"><span class="time">4:00 PM</span><div class="stop-main">
+            <h3><a href="https://www.google.com/maps/search/?api=1&query=Green+River+Distilling+Co.+714+W+Main+St+Louisville" target="_blank" rel="noopener">Green River Distilling Co.</a></h3>
+            <div class="meta"><span>714 W Main St, Louisville</span><span class="hours">11:00–7:00</span></div>
+            <p class="note">Tasting bar next door to Pursuit. Just walk over.</p></div></li>
+          <li class="stop"><span class="time">5:00 PM</span><div class="stop-main">
+            <h3><a href="https://www.google.com/maps/search/?api=1&query=Buzzard%27s+Roost+624+W+Main+St+Louisville+KY" target="_blank" rel="noopener">Buzzard's Roost Distillery &amp; Tasting Room</a></h3>
+            <div class="meta"><span>624 W Main St, Louisville</span><span class="hours">11:00–8:00</span></div>
+            <p class="note">A short walk east on Main.</p></div></li>
+          <li class="stop meal"><span class="time">6:15 PM</span><div class="stop-main">
+            <div class="meal-head">Dinner</div><h3><a href="https://www.google.com/maps/search/?api=1&query=Wild+Swann+Restaurant+601+W+Main+St+Louisville+KY" target="_blank" rel="noopener">Wild Swann Restaurant</a></h3>
+            <div class="meta"><span>601 W Main St, Louisville</span><span class="hours">Dinner 4:00–10:00</span></div>
+            <p class="note">Steak here was one of the best we have ever had. Back to the hotel after dinner.</p></div></li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="stamp" aria-hidden="true"><span class="dow">Saturday</span><span class="num">3</span><span class="mon">April</span></div>
+      <div class="day-body">
+        <div class="day-head"><h2>Lexington</h2><p>Check out and drive east to Lexington. Three distilleries side by side on Manchester Street in the Distillery District, then Town Branch and Fresh Bourbon downtown. None of these are on the checklist as visited by either of you.</p></div>
+        <ol class="stops">
+          <li class="stop"><span class="time">9:30 AM</span><div class="stop-main">
+            <h3><a href="https://www.google.com/maps/dir/?api=1&origin=Louisville+KY&destination=James+E.+Pepper+Distillery+1228+Manchester+St+Lexington+KY" target="_blank" rel="noopener">Check out and drive to Lexington</a></h3>
+            <div class="meta"><span>I-64 east, Louisville to Lexington</span><span class="hours">~1 hr 15 min</span></div>
+            <p class="note">Leave by 9:30 to park in the Distillery District around 10:45 for the 11:00 tour.</p></div></li>
+          <li class="stop"><span class="time">11:00 AM</span><div class="stop-main">
+            <h3><a href="https://www.google.com/maps/search/?api=1&query=James+E.+Pepper+Distillery+1228+Manchester+St+Lexington+KY" target="_blank" rel="noopener">James E. Pepper Distillery</a></h3>
+            <div class="meta"><span>1228 Manchester St, Lexington (Distillery District)</span><span class="hours">Tours Tue–Sun</span></div>
+            <p class="note">About a one-hour tour with a museum, a walk through the working distillery and a tasting, $25 per person. Book online at least an hour ahead and arrive 15 minutes early. Park in the lot at 1170 Manchester. The bar pours flights and Old Fashioneds with no reservation needed.</p></div></li>
+          <li class="stop meal"><span class="time">12:15 PM</span><div class="stop-main">
+            <div class="meal-head">Lunch</div><h3><a href="https://www.google.com/maps/search/?api=1&query=Barrel+House+Distilling+Co+1200+Manchester+St+Lexington+KY" target="_blank" rel="noopener">Barrel House Distilling Co.</a></h3>
+            <div class="meta"><span>1200 Manchester St, Lexington (Distillery District)</span><span class="hours">Sat 11:00–9:00</span></div>
+            <p class="note">A short walk from Pepper. Lunch at the on-site Elkhorn Tavern, then a tasting. Tours start on the hour and book through their website if you want one.</p></div></li>
+          <li class="stop"><span class="time">1:45 PM</span><div class="stop-main">
+            <h3><a href="https://www.google.com/maps/search/?api=1&query=Dark+Arts+Whiskey+House+1170+Manchester+St+Lexington+KY" target="_blank" rel="noopener">Dark Arts Whiskey House</a></h3>
+            <div class="meta"><span>1170 Manchester St, Suite 190, Lexington (Distillery District)</span><span class="hours">Check website</span></div>
+            <p class="note">A blending and finishing house with a cocktail bar, on the Bourbon Trail since 2026. Same block as the parking lot. Book through darkartswhiskey.com.</p></div></li>
+          <li class="stop"><span class="time">3:00 PM</span><div class="stop-main">
+            <h3><a href="https://www.google.com/maps/search/?api=1&query=Town+Branch+Distillery+401+Cross+St+Lexington+KY" target="_blank" rel="noopener">Town Branch Distillery</a></h3>
+            <div class="meta"><span>401 Cross St, Lexington</span><span class="hours">Open 7 days</span></div>
+            <p class="note">Brewery and distillery under one roof, with two copper pot stills. About 5 minutes from the Distillery District. Book through lexingtonbrewingco.com.</p></div></li>
+          <li class="stop"><span class="time">4:15 PM</span><div class="stop-main">
+            <h3><a href="https://www.google.com/maps/search/?api=1&query=Fresh+Bourbon+Distillery+377+E+Main+St+Lexington+KY" target="_blank" rel="noopener">Fresh Bourbon Distillery</a></h3>
+            <div class="meta"><span>377 E Main St, Lexington (downtown)</span><span class="hours">Check website</span></div>
+            <p class="note">Downtown tasting room and cocktail bar. A good last stop before dinner across the street.</p></div></li>
+          <li class="stop meal"><span class="time">5:30 PM</span><div class="stop-main">
+            <div class="meal-head">Dinner</div><h3><a href="https://www.google.com/maps/search/?api=1&query=Carson%27s+Food+%26+Drink+362+E+Main+St+Lexington+KY" target="_blank" rel="noopener">Carson's Food &amp; Drink</a></h3>
+            <div class="meta"><span>362 E Main St, Lexington (downtown)</span><span class="hours">Sat 10:00 AM–11:00 PM</span></div>
+            <p class="note">Right across Main Street from Fresh Bourbon, so walk over. Steaks, fall-off-the-bone ribs and Southern plates, and reviewers rave about the goat cheese dip. Packed on weekends, so reserve: (859) 309-3039.</p></div></li>
+          <li class="stop"><span class="time">7:30 PM</span><div class="stop-main">
+            <h3>Check in to the Lexington hotel <span style="font-size:.8em;color:var(--muted)">&middot; 1 night</span></h3>
+            <div class="meta"><span>Downtown Lexington</span><span class="hours">To book</span></div>
+            <p class="note">A downtown hotel keeps Carson&rsquo;s and Fresh Bourbon close. Confirm late check-in when you book.</p></div></li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="stamp" aria-hidden="true"><span class="dow">Sunday</span><span class="num">4</span><span class="mon">April</span></div>
+      <div class="day-body">
+        <div class="day-head"><h2>Heading Home</h2><p>Breakfast in Lexington, then straight down I-75.</p></div>
+        <ol class="stops">
+          <li class="stop"><span class="time">9:00 AM</span><div class="stop-main">
+            <h3>Breakfast and check out</h3>
+            <div class="meta"><span>Downtown Lexington</span><span class="hours">~1 hr</span></div>
+            <p class="note">An easy morning before the drive.</p></div></li>
+          <li class="stop"><span class="time">10:00 AM</span><div class="stop-main">
+            <h3><a href="https://www.google.com/maps/dir/?api=1&origin=Lexington+KY&destination=Cumming+GA" target="_blank" rel="noopener">Drive home to Cumming</a></h3>
+            <div class="meta"><span>I-75 south through Knoxville and Chattanooga</span><span class="hours">~5.5–6 hrs</span></div>
+            <p class="note">Back in Cumming around 4:00 to 4:30 PM with a stop or two.</p></div></li>
+        </ol>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="panel" aria-label="Planning notes">
+    <div>
+      <h2>Before you go</h2>
+      <ul>
+        <li><strong>Book a Louisville hotel</strong> for Thursday, April 1 and Friday, April 2.</li>
+        <li><strong>Book a Lexington hotel</strong> for Saturday, April 3.</li>
+        <li><strong>Book the James E. Pepper tour</strong> for 11:00 on Saturday at jamesepepper.com.</li>
+        <li>Check hours again in March, especially Dark Arts, Town Branch and Fresh Bourbon, which don&rsquo;t list Saturday times on the Bourbon Trail site.</li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Optional stops</h2>
+      <ul>
+        <li><strong><a href="https://www.google.com/maps/search/?api=1&query=Big+Bourbon+Club+8131+New+La+Grange+Rd+Louisville" target="_blank" rel="noopener" style="color:inherit">Big Bourbon Club</a></strong>, 8131 New La Grange Rd, Louisville. About 20 minutes east of downtown and open until 11 PM every day, so it works as an evening stop after dinner either night in Louisville.</li>
+        <li><strong><a href="https://www.google.com/maps/search/?api=1&query=Bespoken+Spirits+101+W+Loudon+Ave+Lexington+KY" target="_blank" rel="noopener" style="color:inherit">Bespoken Spirits</a></strong>, 101 W Loudon Ave, Suite 136, Lexington. Production tour and tasting, a few minutes from the Distillery District. Check hours at bespokenspirits.com.</li>
+        <li><strong><a href="https://www.google.com/maps/search/?api=1&query=Hartfield+%26+Co+Distillery+320+Pleasant+St+Paris+KY" target="_blank" rel="noopener" style="color:inherit">Hartfield &amp; Co.</a></strong>, 320 Pleasant St, Paris, KY. Listed under Lexington on the trail, but about 30 minutes northeast. Could fit Sunday morning only if you leave later.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>Tap any distillery name to open it in Google Maps.</footer>
+</div>
+
+</body></html>
